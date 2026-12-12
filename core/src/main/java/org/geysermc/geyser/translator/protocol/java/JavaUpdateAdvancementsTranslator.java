@@ -30,12 +30,8 @@ import org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.Clientbound
 import org.geysermc.geyser.level.GeyserAdvancement;
 import org.geysermc.geyser.session.GeyserSession;
 import org.geysermc.geyser.session.cache.AdvancementsCache;
-import org.geysermc.geyser.text.MinecraftLocale;
 import org.geysermc.geyser.translator.protocol.PacketTranslator;
 import org.geysermc.geyser.translator.protocol.Translator;
-import org.geysermc.geyser.translator.text.MessageTranslator;
-
-import java.util.Locale;
 
 @Translator(packet = ClientboundUpdateAdvancementsPacket.class)
 public class JavaUpdateAdvancementsTranslator extends PacketTranslator<ClientboundUpdateAdvancementsPacket> {
@@ -76,21 +72,6 @@ public class JavaUpdateAdvancementsTranslator extends PacketTranslator<Clientbou
      * Handle all advancements progress updates
      */
     public void sendAdvancementToasts(GeyserSession session, ClientboundUpdateAdvancementsPacket packet) {
-        if (packet.isReset()) {
-            // Advancements are being cleared, so they can't be granted
-            return;
-        }
-        for (String advancementId : packet.getProgress().keySet()) {
-            GeyserAdvancement advancement = session.getAdvancementsCache().getStoredAdvancements().get(advancementId);
-            if (advancement != null && advancement.getDisplayData() != null) {
-                if (advancement.getDisplayData().isShowToast() && session.getAdvancementsCache().isEarned(advancement)) {
-                    String frameType = advancement.getDisplayData().getAdvancementType().toString().toLowerCase(Locale.ROOT);
-                    String frameTitle = advancement.getDisplayColor() + MinecraftLocale.getLocaleString("advancements.toast." + frameType, session.locale());
-                    String advancementName = MessageTranslator.convertMessage(advancement.getDisplayData().getTitle(), session.locale());
-
-                    session.sendToast(frameTitle, advancementName);
-                }
-            }
-        }
+        // Richese-Plaque sends this toast. The stock one is a second plaque in green or purple.
     }
 }

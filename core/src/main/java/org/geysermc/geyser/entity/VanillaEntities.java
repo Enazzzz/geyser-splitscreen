@@ -37,7 +37,9 @@ import org.geysermc.geyser.entity.type.BoatEntity;
 import org.geysermc.geyser.entity.type.ChestBoatEntity;
 import org.geysermc.geyser.entity.type.CommandBlockMinecartEntity;
 import org.geysermc.geyser.entity.type.CushionEntity;
+import org.geysermc.geyser.entity.type.BlockDisplayEntity;
 import org.geysermc.geyser.entity.type.DisplayBaseEntity;
+import org.geysermc.geyser.entity.type.ItemDisplayEntity;
 import org.geysermc.geyser.entity.type.EnderCrystalEntity;
 import org.geysermc.geyser.entity.type.EnderEyeEntity;
 import org.geysermc.geyser.entity.type.Entity;
@@ -306,6 +308,8 @@ public final class VanillaEntities {
     public static final VanillaEntityType<StriderEntity> STRIDER;
     public static final VanillaEntityType<SulfurCubeEntity> SULFUR_CUBE;
     public static final VanillaEntityType<TadpoleEntity> TADPOLE;
+    public static final VanillaEntityType<BlockDisplayEntity> BLOCK_DISPLAY;
+    public static final VanillaEntityType<ItemDisplayEntity> ITEM_DISPLAY;
     public static final VanillaEntityType<TextDisplayEntity> TEXT_DISPLAY;
     public static final VanillaEntityType<TNTEntity> TNT;
     public static final VanillaEntityType<MinecartEntity> TNT_MINECART;
@@ -450,7 +454,7 @@ public final class VanillaEntities {
                     .addTranslator(null) // Transformation interpolation duration
                     .addTranslator(null) // Position/Rotation interpolation duration
                     .addTranslator(MetadataTypes.VECTOR3, DisplayBaseEntity::setTranslation) // Translation
-                    .addTranslator(null) // Scale
+                    .addTranslator(MetadataTypes.VECTOR3, DisplayBaseEntity::setScale) // Scale
                     .addTranslator(null) // Left rotation
                     .addTranslator(null) // Right rotation
                     .addTranslator(null) // Billboard render constraints
@@ -461,6 +465,21 @@ public final class VanillaEntities {
                     .addTranslator(null) // Width
                     .addTranslator(null) // Height
                     .addTranslator(null) // Glow color override
+                    .build();
+            // Own actor, because a falling block ignores scale and stays a full cube.
+            BLOCK_DISPLAY = VanillaEntityType.inherited(BlockDisplayEntity::new, displayBase)
+                    .type(EntityType.BLOCK_DISPLAY)
+                    .heightAndWidth(0f)
+                    .offset(0f)
+                    .bedrockIdentifier("geyser:drawer_block")
+                    .addTranslator(MetadataTypes.BLOCK_STATE, BlockDisplayEntity::setBlock)
+                    .build();
+            ITEM_DISPLAY = VanillaEntityType.inherited(ItemDisplayEntity::new, displayBase)
+                    .type(EntityType.ITEM_DISPLAY)
+                    .heightAndWidth(0.25f)
+                    .offset(0f)
+                    .addTranslator(MetadataTypes.ITEM_STACK, ItemDisplayEntity::setItem)
+                    .addTranslator(null) // display transform
                     .build();
             TEXT_DISPLAY = VanillaEntityType.inherited(TextDisplayEntity::new, displayBase)
                     .type(EntityType.TEXT_DISPLAY)

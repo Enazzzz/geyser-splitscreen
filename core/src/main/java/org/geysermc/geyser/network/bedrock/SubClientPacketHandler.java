@@ -114,7 +114,7 @@ public class SubClientPacketHandler extends UpstreamPacketHandler {
 	 * The name chosen on the house desk. Unicornkiddy is the default.
 	 */
 	private static String splitscreenName() {
-		Path file = Path.of("plugins", "FamilyDesk", "splitscreen-name.txt");
+		Path file = Path.of("plugins", "Richese-Desk", "splitscreen-name.txt");
 		try {
 			String name = Files.readString(file).trim();
 			if (name.matches("[A-Za-z0-9_]{3,16}")) {

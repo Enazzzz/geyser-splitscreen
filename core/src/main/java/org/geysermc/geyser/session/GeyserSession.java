@@ -1539,9 +1539,7 @@ public class GeyserSession implements GeyserConnection, GeyserCommandSource, Jav
             int aux = ItemTranslator.getBedrockItemDefinition(this, stack).getRuntimeId() << 16;
             payload = String.format("%03d,%d", count, aux);
         }
-        if (payload.equals(offhandTexture)) {
-            return;
-        }
+        // Bedrock drops tip text, so the same payload has to be sent again.
         offhandTexture = payload;
         sendJsonUIData("offhand", payload);
         // Drop a name that was left on the action bar by the previous build.

@@ -39,7 +39,7 @@ import java.util.UUID;
  * The splitscreen controller is left alone. Java players never reach this.
  */
 public final class BedrockGuest {
-	private static final Path FILE = Path.of("plugins", "FamilyDesk", "bedrock-guest.txt");
+	private static final Path FILE = Path.of("plugins", "Richese-Desk", "bedrock-guest.txt");
 
 	private BedrockGuest() {
 	}
